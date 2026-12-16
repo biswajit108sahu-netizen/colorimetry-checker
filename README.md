@@ -60,16 +60,20 @@ photos each, with random tilt (up to 4 degrees), light color cast and sensor noi
 
 | Quantity | Value |
 |---|---|
-| Calibrated range | [0 to X] mg/L |
-| R² (calibration) | [from `python -m model.calibrate`] |
-| Leave-one-out error | [from `python -m model.calibrate`] mg/L (optimistic, replicates are correlated) |
-| Error on held-out simulated photos | [RMSE from `python evaluate_fresh.py`] mg/L, n = [ ] |
+| Calibrated range | 0 to 2 mg/L |
+| R² (calibration) | 0.9956 |
+| Leave-one-out error | 0.054 mg/L (optimistic, replicates are correlated) |
+| Error on held-out simulated photos | 0.054 mg/L, n =  4 |
 
 Held-out photos (generated separately, never used in calibration):
 
-| True (mg/L) | Measured (mg/L) | Error |
-|---|---|---|
-| [paste the rows printed by `python evaluate_fresh.py`] | | |
+| True (mg/L) | Measured (mg/L) | Error | Results |
+|---|---|---|---|
+|  0.05     0.040   -0.010  acceptable/not_detected
+    0.25     0.173   -0.077  acceptable/ok
+    0.55     0.551   +0.001  permissible/ok
+    1.40     1.474   +0.074  exceeds/ok
+    2.50         -        -  above_range (outside calibrated range) |
 
 The 2.5 mg/L photo is above the calibrated range, so the app should report "above the
 calibrated range" instead of a number.
